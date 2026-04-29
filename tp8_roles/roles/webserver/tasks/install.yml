@@ -1,16 +1,15 @@
 ---
-# roles/webserver/tasks/install.yml
-# TP 8 — Complétez les conditions when:
+# roles/webserver/tasks/install.yml — SOLUTION TP8
 
 - name: Installer nginx (Debian/Ubuntu)
   ansible.builtin.apt:
     name: nginx
     state: present
     update_cache: true
-  when: ___________
+  when: ansible_os_family == "Debian"
 
 - name: Installer httpd (RedHat/Rocky)
   ansible.builtin.dnf:
     name: httpd
     state: present
-  when: ___________
+  when: ansible_os_family == "RedHat"

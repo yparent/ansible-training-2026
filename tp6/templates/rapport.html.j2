@@ -1,5 +1,4 @@
-{# rapport.html.j2 — Rapport HTML de l'infrastructure #}
-{# TP 6 — Partie B — Complétez les blancs (___________) #}
+{# rapport.html.j2 — Rapport HTML de l'infrastructure — SOLUTION TP6 #}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -18,7 +17,7 @@
 <body>
 
 <h1>⚡ Rapport Infrastructure Ansible</h1>
-<p>Généré le <strong>{{ ___________ }}</strong> à {{ ansible_date_time.time }}</p>
+<p>Généré le <strong>{{ ansible_date_time.date }}</strong> à {{ ansible_date_time.time }}</p>
 <p>Nœuds inventoriés : <strong>{{ groups["all_nodes"] | length }}</strong></p>
 
 <table>
@@ -33,14 +32,13 @@
     </tr>
   </thead>
   <tbody>
-    {# Itérer sur tous les nœuds du groupe all_nodes #}
-    {% for host in groups["___________"] %}
+    {% for host in groups["all_nodes"] %}
     <tr class="{{ 'debian' if hostvars[host].ansible_os_family == 'Debian' else 'redhat' }}">
       <td><strong>{{ hostvars[host].ansible_hostname }}</strong></td>
-      <td>{{ hostvars[host].___________ }}</td>
+      <td>{{ hostvars[host].ansible_distribution }}</td>
       <td>{{ hostvars[host].ansible_distribution_version }}</td>
       <td>{{ hostvars[host].ansible_processor_vcpus }}</td>
-      <td>{{ hostvars[host].___________ }}</td>
+      <td>{{ hostvars[host].ansible_memtotal_mb }}</td>
       <td>{{ hostvars[host].ansible_default_ipv4.address }}</td>
     </tr>
     {% endfor %}

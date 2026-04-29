@@ -1,16 +1,11 @@
 ---
-# site.yml — Utilisation du rôle webserver
-# TP 8 — Complétez les blancs
-#
-# Ce playbook est intentionnellement court.
-# Toute la logique est encapsulée dans le rôle.
+# site.yml — Utilisation du rôle webserver — SOLUTION TP8
 
 - name: "Déployer le serveur web via le rôle"
-  hosts: ___________
+  hosts: all_nodes
   become: true
   roles:
-    - role: ___________
+    - role: webserver
       vars:
-        webserver_app_name:   "Formation Ansible 2026"
+        webserver_app_name:    "Formation Ansible 2026"
         webserver_admin_email: "contact@formation-ansible.fr"
-        # webserver_http_port: 80   ← valeur par défaut dans defaults/main.yml

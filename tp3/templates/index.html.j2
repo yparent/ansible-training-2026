@@ -1,5 +1,4 @@
 {# index.html.j2 — Template Jinja2 pour la page d'accueil du serveur web #}
-{# Complétez les blancs (___) avec les bons facts Ansible #}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -16,11 +15,11 @@
   <h1>⚡ {{ app_name }}</h1>
   <table>
     <tr><td>Serveur</td>   <td>{{ ansible_hostname }}</td></tr>
-    <tr><td>OS</td>        <td>{{ ___________ }} {{ ansible_distribution_version }}</td></tr>
+    <tr><td>OS</td>        <td>{{ ansible_distribution }} {{ ansible_distribution_version }}</td></tr>
     <tr><td>IP</td>        <td>{{ ansible_default_ipv4.address }}</td></tr>
     <tr><td>CPU</td>       <td>{{ ansible_processor_vcpus }} vCPU</td></tr>
     <tr><td>RAM</td>       <td>{{ ansible_memtotal_mb }} MB</td></tr>
-    <tr><td>Déployé le</td><td>{{ ___________ }}</td></tr>
+    <tr><td>Déployé le</td><td>{{ ansible_date_time.date }}</td></tr>
     <tr><td>Contact</td>   <td>{{ admin_email }}</td></tr>
   </table>
 </body>

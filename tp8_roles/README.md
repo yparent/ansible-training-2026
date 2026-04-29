@@ -1,6 +1,6 @@
 # TP 8 — Rôles Ansible
 
-**Durée :** 45 min | **Machines :** contrôleur → node-ubuntu + node-rocky
+**Durée :** 45 min | **Machines :** contrôleur → node1 + node2
 
 ## Objectif
 

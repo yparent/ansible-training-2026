@@ -1,6 +1,6 @@
 # TP 6 — Templates Jinja2
 
-**Durée :** 45 min | **Machines :** contrôleur → node-ubuntu + node-rocky
+**Durée :** 45 min | **Machines :** contrôleur → node1 + node2
 
 ## Fichiers fournis
 

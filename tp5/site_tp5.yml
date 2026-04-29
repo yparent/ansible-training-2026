@@ -1,18 +1,16 @@
 ---
-# site_tp5.yml — Utiliser des secrets Ansible Vault
-# TP 5 — Compléter après avoir créé vars/secrets.yml avec ansible-vault
+# site_tp5.yml — Utiliser des secrets Ansible Vault — SOLUTION TP5
 #
-# Étapes préalables :
-#   1. ansible-vault create vars/secrets.yml
-#   2. Saisir le contenu YAML dans l'éditeur
-#   3. echo "FormationAnsible2026" > ~/.vault_pass && chmod 600 ~/.vault_pass
-#   4. Ajouter vault_password_file = ~/.vault_pass dans ansible.cfg
+# Prérequis :
+#   ansible-vault create vars/secrets.yml  (mot de passe : FormationAnsible2026)
+#   echo "FormationAnsible2026" > ~/.vault_pass && chmod 600 ~/.vault_pass
+#   Décommenter vault_password_file dans ansible.cfg
 
 - name: "Configurer les utilisateurs avec secrets Vault"
   hosts: all_nodes
   become: true
   vars_files:
-    - vars/___________    # Votre fichier chiffré Vault
+    - vars/secrets.yml
 
   tasks:
 

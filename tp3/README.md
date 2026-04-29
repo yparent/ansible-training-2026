@@ -1,6 +1,6 @@
 # TP 3 — Mon premier Playbook YAML complet
 
-**Durée :** 90 min | **Machines :** contrôleur → node-ubuntu + node-rocky
+**Durée :** 90 min | **Machines :** contrôleur → node1 + node2
 
 ## Fichiers fournis
 

@@ -1,6 +1,6 @@
 # TP 4 — Structures de contrôle
 
-**Durée :** 30 min | **Machines :** contrôleur → node-ubuntu + node-rocky
+**Durée :** 30 min | **Machines :** contrôleur → node1 + node2
 
 ## Objectif
 
@@ -40,6 +40,6 @@ ansible-playbook webserver_v2.yml   # 2ème passage → 0 changed
 ## Résultat attendu
 
 - 1 seul play ciblant `all_nodes`
-- nginx démarré sur node-ubuntu, httpd sur node-rocky
+- nginx démarré sur node1, httpd sur node2
 - `web_service` calculé automatiquement selon l'OS
 - 0 `changed` au 2ème passage

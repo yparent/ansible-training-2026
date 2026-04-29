@@ -1,12 +1,5 @@
 ---
-# roles/database/tasks/main.yml
-# TP Final — Complétez les blancs (___________)
-#
-# Ordre OBLIGATOIRE :
-# 1. Installer MariaDB
-# 2. Démarrer le service
-# 3. Créer la base de données
-# 4. Créer l'utilisateur applicatif
+# roles/database/tasks/main.yml — SOLUTION TP FINAL
 
 - name: Installer MariaDB server
   ansible.builtin.package:
@@ -21,7 +14,7 @@
 
 - name: Créer la base de données
   community.mysql.mysql_db:
-    name: "{{ ___________ }}"
+    name: "{{ db_name }}"
     state: present
     encoding: utf8mb4
     collation: utf8mb4_unicode_ci
@@ -29,8 +22,8 @@
 
 - name: Créer l'utilisateur applicatif
   community.mysql.mysql_user:
-    name: "{{ ___________ }}"
-    password: "{{ ___________ }}"
+    name: "{{ db_app_user }}"
+    password: "{{ db_app_password }}"
     priv: "{{ db_name }}.*:ALL"
     host: localhost
     state: present

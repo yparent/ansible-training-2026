@@ -1,6 +1,6 @@
 # TP Final — Stack LAMP complète
 
-**Durée :** 90 min | **Machines :** contrôleur → node-ubuntu + node-rocky
+**Durée :** 90 min | **Machines :** contrôleur → node1 + node2
 
 ## Objectif
 

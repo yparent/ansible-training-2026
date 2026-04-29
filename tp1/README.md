@@ -1,6 +1,6 @@
 # TP 1 — Premier contact avec Ansible
 
-**Durée :** 30 min | **Machines :** contrôleur → node-ubuntu + node-rocky
+**Durée :** 30 min | **Machines :** contrôleur → node1 + node2
 
 ## Ce que vous allez faire
 
@@ -36,7 +36,7 @@ ansible-config dump --only-changed
 
 # Étape 10 — Cibler un groupe ou un host
 ansible nodes_rocky   -m ping
-ansible node-ubuntu   -m ping
+ansible node1   -m ping
 ```
 
 ## Questions de réflexion

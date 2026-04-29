@@ -1,28 +1,21 @@
 ---
-# openstack.yml — Inventaire dynamique OVH Public Cloud / OpenStack
-# TP 7 — Complétez les blancs (___________) 
+# openstack.yml — Inventaire dynamique OVH Public Cloud / OpenStack — SOLUTION TP7
 #
 # Prérequis :
 #   source ~/openrc-ansible-training.sh
 #   ansible-galaxy collection install openstack.cloud
-#
-# Test :
-#   ansible-inventory -i inventory/openstack.yml --list | jq . | head -60
-#   ansible-inventory -i inventory/openstack.yml --graph
 
 plugin: openstack.cloud.openstack
 expand_hostvars: true
 fail_on_errors: true
 all_projects: false
 
-# Regrouper les VMs selon leurs métadonnées OVH
 keyed_groups:
-  - key: metadata.role    # Crée : role_controller, role_node
+  - key: metadata.role
     prefix: role
 
-  - key: metadata.os      # Crée : os_ubuntu, os_rocky
-    prefix: ___            # À compléter
+  - key: metadata.os
+    prefix: os
 
-# Utiliser l'IP publique flottante pour ansible_host
 compose:
   ansible_host: public_v4

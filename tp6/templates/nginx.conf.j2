@@ -1,16 +1,12 @@
-{# nginx.conf.j2 — Template Jinja2 pour nginx #}
-{# TP 6 — Complétez les blancs (___________) #}
-{# Ce fichier est généré par Ansible — NE PAS MODIFIER MANUELLEMENT #}
+{# nginx.conf.j2 — Généré par Ansible — NE PAS MODIFIER MANUELLEMENT #}
+{# SOLUTION TP6 #}
 
 user www-data;
-
-{# Utiliser le nombre réel de vCPU si la variable nginx_workers n'est pas définie #}
-worker_processes {{ nginx_workers | default(___________)  }};
-
+worker_processes {{ nginx_workers | default(ansible_processor_vcpus) }};
 pid /run/nginx.pid;
 
 events {
-    worker_connections {{ ___________ | default(1024) }};
+    worker_connections {{ worker_connections | default(1024) }};
     multi_accept on;
 }
 
@@ -18,19 +14,17 @@ http {
     sendfile on;
     tcp_nopush on;
     keepalive_timeout {{ keepalive_timeout | default(65) }};
-    server_tokens off;   {# Cacher la version nginx — sécurité de base #}
+    server_tokens off;
 
     access_log /var/log/nginx/access.log;
     error_log  /var/log/nginx/error.log warn;
 
-    {# Générer un bloc server pour chaque vhost défini dans virtual_hosts #}
-    {% for vhost in ___________ %}
+    {% for vhost in virtual_hosts %}
     server {
         listen {{ http_port | default(80) }};
-        server_name {{ ___________ }};
+        server_name {{ vhost.name }};
         root {{ vhost.root | default("/var/www/html") }};
 
-        {# Bloc SSL conditionnel — activer si vhost.ssl est défini et vrai #}
         {% if vhost.ssl is defined and vhost.ssl | bool %}
         listen 443 ssl;
         ssl_certificate     {{ vhost.cert_path }};

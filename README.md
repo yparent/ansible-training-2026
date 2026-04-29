@@ -1,4 +1,8 @@
-# ⚡ Ansible 2026 — Formation 2 jours
+> ⚠️ **Version corrigée** — Tous les squelettes sont complétés.
+> Nœuds : `node1` (Ubuntu 24.04) et `node2` (Rocky Linux 9.4).
+> Ne pas distribuer aux stagiaires avant la fin de la formation.
+
+# ⚡ Ansible 2026 — Formation 2 jours — CORRIGÉ COMPLET
 
 Dépôt de travail pour la formation **Ansible 2026** (ansible 10.x / ansible-core 2.17).
 
@@ -7,8 +11,8 @@ Dépôt de travail pour la formation **Ansible 2026** (ansible 10.x / ansible-co
 | Machine | Rôle | OS | Accès |
 |---|---|---|---|
 | `ansible-ctrl-XX` | Contrôleur Ansible + IDE | Ubuntu 24.04 | https://labXX.formation-ansible.fr |
-| `node-ubuntu-XX` | Nœud géré | Ubuntu 24.04 | SSH depuis le contrôleur uniquement |
-| `node-rocky-XX` | Nœud géré | Rocky Linux 9.4 | SSH depuis le contrôleur uniquement |
+| `node1` | Nœud géré | Ubuntu 24.04 | SSH depuis le contrôleur uniquement |
+| `node2` | Nœud géré | Rocky Linux 9.4 | SSH depuis le contrôleur uniquement |
 
 ## Premiers pas
 

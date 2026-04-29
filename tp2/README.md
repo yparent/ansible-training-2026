@@ -1,6 +1,6 @@
 # TP 2 — Commandes Ad Hoc
 
-**Durée :** 45 min | **Machines :** contrôleur → node-ubuntu + node-rocky
+**Durée :** 45 min | **Machines :** contrôleur → node1 + node2
 
 ## Syntaxe générale
 
@@ -37,8 +37,8 @@ ansible all -m setup -a "filter=ansible_________"
 ```
 
 Résultats attendus :
-- `node-ubuntu` → `ansible_os_family: "Debian"`
-- `node-rocky`  → `ansible_os_family: "RedHat"`
+- `node1` → `ansible_os_family: "Debian"`
+- `node2`  → `ansible_os_family: "RedHat"`
 
 ---
 
