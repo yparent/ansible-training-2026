@@ -1,0 +1,31 @@
+---
+# rapport.yml — Générer un rapport HTML de l'infrastructure
+# TP 6 — Partie B
+#
+# Ce playbook utilise 2 plays :
+#   1. Collecter les facts sur tous les nœuds
+#   2. Générer le rapport HTML en local sur le contrôleur
+
+# ─── Play 1 : Collecter les facts ─────────────────────────────────────────
+- name: "Collecte des facts sur tous les nœuds"
+  hosts: ___________
+  gather_facts: ___
+  tasks: []
+  # Aucune task : la collecte de facts est automatique (gather_facts: true)
+  # Les facts sont ensuite disponibles via hostvars[host] dans le play 2
+
+# ─── Play 2 : Générer le rapport HTML ─────────────────────────────────────
+- name: "Générer le rapport HTML en local"
+  hosts: localhost
+  connection: ___________
+  tasks:
+
+    - name: Créer le rapport HTML
+      ansible.builtin.template:
+        src: templates/rapport.html.j2
+        dest: "~/rapport-{{ ansible_date_time.date }}.html"
+        mode: "0644"
+
+    - name: Afficher l'emplacement du rapport
+      ansible.builtin.debug:
+        msg: "Rapport généré : ~/rapport-{{ ansible_date_time.date }}.html"

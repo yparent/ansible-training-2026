@@ -1,0 +1,7 @@
+---
+# roles/webserver/handlers/main.yml
+
+- name: Redémarrer le serveur web
+  ansible.builtin.service:
+    name: "{{ web_service_name | default('nginx') }}"
+    state: restarted

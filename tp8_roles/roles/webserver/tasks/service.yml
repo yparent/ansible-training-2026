@@ -1,0 +1,19 @@
+---
+# roles/webserver/tasks/service.yml
+# TP 8 — Complétez le set_fact
+
+- name: Définir le nom du service selon l'OS
+  ansible.builtin.set_fact:
+    web_service_name: "{{ 'nginx' if ansible_os_family == 'Debian' else '___________' }}"
+
+- name: "Activer {{ web_service_name }}"
+  ansible.builtin.service:
+    name: "{{ web_service_name }}"
+    state: started
+    enabled: true
+
+- name: Vérifier que le service web répond
+  ansible.builtin.uri:
+    url: "http://localhost:{{ webserver_http_port }}"
+    status_code: 200
+  changed_when: false

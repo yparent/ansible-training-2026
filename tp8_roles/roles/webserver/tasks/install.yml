@@ -1,0 +1,16 @@
+---
+# roles/webserver/tasks/install.yml
+# TP 8 — Complétez les conditions when:
+
+- name: Installer nginx (Debian/Ubuntu)
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+  when: ___________
+
+- name: Installer httpd (RedHat/Rocky)
+  ansible.builtin.dnf:
+    name: httpd
+    state: present
+  when: ___________

@@ -1,0 +1,6 @@
+---
+# group_vars/all.yml — Variables communes à tous les nœuds
+
+app_name:    "LAMP Formation Ansible 2026"
+app_port:    80
+php_version: "8.3"

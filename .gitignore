@@ -1,0 +1,26 @@
+# Fichiers sensibles — ne JAMAIS commiter
+.vault_pass
+*.vault_pass
+vault_pass.txt
+id_rsa
+id_ed25519
+*.pem
+*.key
+openrc*.sh
+
+# Cache Ansible
+/tmp/ansible-facts-cache/
+*.retry
+
+# Artefacts ansible-navigator
+artifacts/
+*.json.gz
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Éditeurs
+.vscode/settings.json
+*.swp
+*~

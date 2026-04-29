@@ -1,0 +1,42 @@
+---
+# tp6.yml — Déployer nginx.conf depuis un template Jinja2
+# TP 6 — Partie A
+
+- name: "Déployer la configuration nginx depuis un template"
+  hosts: nodes_ubuntu
+  become: true
+
+  tasks:
+
+    - name: S'assurer que nginx est installé
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+
+    - name: Déployer nginx.conf depuis le template
+      ansible.builtin.template:
+        src: templates/nginx.conf.j2
+        dest: /etc/nginx/nginx.conf
+        mode: "0644"
+        backup: true
+        validate: nginx -t -c %s
+      notify: Recharger nginx
+
+    - name: Activer nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Vérifier que nginx répond
+      ansible.builtin.uri:
+        url: "http://localhost"
+        status_code: 200
+      changed_when: false
+
+  handlers:
+    - name: Recharger nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded

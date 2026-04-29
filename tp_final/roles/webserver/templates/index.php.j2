@@ -1,0 +1,38 @@
+<?php
+// index.php.j2 — Page PHP de test générée par Ansible
+// Teste la connexion à MariaDB et affiche les infos du serveur
+
+$host    = "localhost";
+$user    = "{{ db_app_user }}";
+$pass    = "{{ db_app_password }}";
+$dbname  = "{{ db_name }}";
+
+$conn = @new mysqli($host, $user, $pass, $dbname);
+$db_status = $conn->connect_error
+    ? "❌ Erreur : " . $conn->connect_error
+    : "✅ OK";
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <title>{{ app_name }}</title>
+  <style>
+    body  { font-family: Arial, sans-serif; text-align: center; padding: 3rem; background: #f0fdf4; }
+    h1    { color: #065f46; }
+    table { margin: auto; border-collapse: collapse; min-width: 400px; }
+    td    { padding: 10px 20px; border: 1px solid #d1fae5; }
+    td:first-child { font-weight: bold; background: #ecfdf5; text-align: right; }
+  </style>
+</head>
+<body>
+  <h1>⚡ {{ app_name }}</h1>
+  <table>
+    <tr><td>Serveur</td>       <td><strong>{{ ansible_hostname }}</strong></td></tr>
+    <tr><td>OS</td>            <td>{{ ansible_distribution }} {{ ansible_distribution_version }}</td></tr>
+    <tr><td>IP</td>            <td>{{ ansible_default_ipv4.address }}</td></tr>
+    <tr><td>Connexion DB</td>  <td><?= $db_status ?></td></tr>
+    <tr><td>Base de données</td><td>{{ db_name }}</td></tr>
+    <tr><td>Déployé le</td>    <td>{{ ansible_date_time.date }}</td></tr>
+  </table>
+</body>
+</html>

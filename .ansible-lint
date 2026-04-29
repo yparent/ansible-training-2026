@@ -1,0 +1,17 @@
+---
+# .ansible-lint — Configuration ansible-lint pour la formation
+# https://ansible-lint.readthedocs.io/
+
+warn_list:
+  - yaml[line-length]       # Lignes longues : avertissement, pas d'échec
+
+skip_list:
+  - yaml[truthy]            # Accepter yes/no en plus de true/false
+
+exclude_paths:
+  - .git/
+  - "*/tests/"
+  - "*/molecule/"
+
+# Profil : basic (débutants), moderate, safety, shared, production
+profile: basic

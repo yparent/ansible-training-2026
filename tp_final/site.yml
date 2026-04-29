@@ -1,0 +1,20 @@
+---
+# site.yml — Stack LAMP complète
+# TP Final — Complétez les blancs (___________)
+#
+# Ce fichier doit rester court.
+# Toute la logique est dans les rôles.
+#
+# Prérequis :
+#   ansible-galaxy install -r requirements.yml
+#   ansible-vault create vars/secrets.yml
+#   vault_password_file = ~/.vault_pass  (dans ansible.cfg)
+
+- name: "Déployer la stack LAMP"
+  hosts: ___________
+  become: true
+  vars_files:
+    - vars/secrets.yml
+  roles:
+    - role: ___________    # Base de données en premier
+    - role: ___________    # Serveur web ensuite (PHP a besoin de la DB)

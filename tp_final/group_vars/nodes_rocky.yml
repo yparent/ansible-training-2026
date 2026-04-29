@@ -1,0 +1,11 @@
+---
+# group_vars/nodes_rocky.yml — Variables spécifiques aux nœuds Rocky Linux
+
+web_package:     httpd
+web_service:     httpd
+web_user:        apache
+php_packages:
+  - php
+  - php-mysqlnd
+  - php-cli
+php_service:     php-fpm

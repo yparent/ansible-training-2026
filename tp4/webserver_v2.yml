@@ -1,0 +1,93 @@
+---
+# webserver_v2.yml — Un seul play multi-OS
+# TP 4 — Refactoriser le TP3 avec when / loop / set_fact
+#
+# Objectif : remplacer les 2 plays du TP3 par UN SEUL play
+# qui s'adapte automatiquement à l'OS de chaque nœud.
+
+- name: "Serveur web multi-OS — version unifiée"
+  hosts: ___________    # Groupe parent contenant Ubuntu ET Rocky
+  become: true
+  vars_files:
+    - ../tp3/vars/webserver.yml
+
+  tasks:
+
+    # Packages communs aux deux OS — utiliser une boucle
+    - name: Installer les utilitaires communs
+      ansible.builtin.package:
+        name: "{{ item }}"
+        state: present
+      loop:
+        - curl
+        - wget
+        - ___
+        - ___
+
+    # Package web selon l'OS — utiliser when:
+    - name: Installer nginx (Ubuntu)
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+      when: ansible_os_family == "___________"
+
+    - name: Installer httpd (Rocky)
+      ansible.builtin.dnf:
+        name: httpd
+        state: present
+      when: ansible_os_family == "___________"
+
+    # Calculer le nom du service selon l'OS avec set_fact
+    - name: Définir le nom du service web
+      ansible.builtin.set_fact:
+        web_service: "{{ 'nginx' if ansible_os_family == 'Debian' else '___________' }}"
+
+    # Démarrer LE service (variable calculée)
+    - name: "Activer {{ web_service }}"
+      ansible.builtin.service:
+        name: "{{ ___________ }}"
+        state: started
+        enabled: true
+
+    # Déployer la page d'accueil
+    - name: Déployer index.html
+      ansible.builtin.template:
+        src: ../tp3/templates/index.html.j2
+        dest: /var/www/html/index.html
+        mode: "0644"
+
+    # Créer les utilisateurs applicatifs avec loop sur dictionnaires
+    - name: Créer les utilisateurs applicatifs
+      ansible.builtin.user:
+        name:   "{{ item.name }}"
+        shell:  "{{ item.shell }}"
+        groups: "{{ item.group }}"
+        append: true
+      loop:
+        - name: "webdev"
+          shell: "/bin/bash"
+          group: "{{ 'sudo' if ansible_os_family == 'Debian' else 'wheel' }}"
+        - name: "deployer"
+          shell: "/bin/bash"
+          group: "{{ 'sudo' if ansible_os_family == 'Debian' else 'wheel' }}"
+      loop_control:
+        label: "{{ item.name }}"
+
+    # Vérification finale — changed_when: false obligatoire
+    - name: Vérifier le service web (HTTP 200)
+      ansible.builtin.uri:
+        url: "http://localhost"
+        status_code: 200
+      changed_when: ___
+
+    # BONUS — Attendre que le port soit disponible
+    # - name: Attendre que le serveur réponde
+    #   ansible.builtin.uri:
+    #     url: "http://localhost"
+    #     status_code: 200
+    #   register: web_check
+    #   until: web_check.status == 200
+    #   retries: ___
+    #   delay: ___
+    #   changed_when: false

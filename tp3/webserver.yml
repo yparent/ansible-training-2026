@@ -1,0 +1,90 @@
+---
+# webserver.yml — Déploiement serveur web multi-OS
+# TP 3 — Complétez les blancs (___________) pour faire fonctionner le playbook
+
+# ─── PLAY 1 : Node Ubuntu ─────────────────────────────────────────────────
+- name: "Déployer nginx sur Ubuntu"
+  hosts: ___________
+  become: ___
+  vars_files:
+    - vars/webserver.yml
+
+  handlers:
+    - name: Redémarrer nginx
+      ansible.builtin.service:
+        name: nginx
+        state: ___________
+
+  tasks:
+
+    - name: Installer nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+      tags: [installation]
+
+    - name: Déployer la page d'accueil
+      ansible.builtin.template:
+        src: templates/index.html.j2
+        dest: /var/www/html/index.html
+        mode: "0644"
+      notify: ___________
+      tags: [configuration]
+
+    - name: Activer nginx au démarrage
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: ___
+      tags: [service]
+
+    - name: Vérifier que nginx répond (HTTP 200)
+      ansible.builtin.uri:
+        url: "http://localhost:{{ http_port }}"
+        status_code: 200
+      changed_when: false
+      tags: [verification]
+
+# ─── PLAY 2 : Node Rocky Linux ────────────────────────────────────────────
+- name: "Déployer httpd sur Rocky Linux"
+  hosts: ___________
+  become: true
+  vars_files:
+    - vars/webserver.yml
+
+  handlers:
+    - name: Redémarrer httpd
+      ansible.builtin.service:
+        name: httpd
+        state: restarted
+
+  tasks:
+
+    - name: Installer httpd
+      ansible.builtin.dnf:
+        name: httpd
+        state: ___
+      tags: [installation]
+
+    - name: Déployer la page d'accueil
+      ansible.builtin.template:
+        src: ___________
+        dest: /var/www/html/index.html
+        mode: "0644"
+      notify: ___________
+      tags: [configuration]
+
+    - name: Activer httpd au démarrage
+      ansible.builtin.service:
+        name: ___
+        state: started
+        enabled: true
+      tags: [service]
+
+    - name: Vérifier que httpd répond (HTTP 200)
+      ansible.builtin.uri:
+        url: "http://localhost"
+        status_code: ___
+      changed_when: false
+      tags: [verification]

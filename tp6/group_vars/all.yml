@@ -1,0 +1,18 @@
+---
+# group_vars/all.yml — Variables pour le TP6 Templates Jinja2
+# Utilisées dans nginx.conf.j2 et rapport.html.j2
+
+env:               "staging"
+http_port:         80
+worker_connections: 1024
+keepalive_timeout: 65
+
+# Liste de virtual hosts pour le template nginx.conf.j2
+virtual_hosts:
+  - name: monsite.local
+    root: /var/www/html
+  - name: admin.monsite.local
+    root: /var/www/admin
+
+# Variables optionnelles (utilisées avec | default())
+# nginx_workers: 4     # Décommenter pour surcharger ansible_processor_vcpus

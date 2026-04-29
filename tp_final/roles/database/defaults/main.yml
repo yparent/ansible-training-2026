@@ -1,0 +1,7 @@
+---
+# roles/database/defaults/main.yml
+# Les mots de passe ne viennent PAS d'ici — ils viennent de vars/secrets.yml (Vault)
+# Ces variables sont lues depuis vars_files: dans site.yml
+
+db_app_user:  "app_user"
+db_name:      "app_db"

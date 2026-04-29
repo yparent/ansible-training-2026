@@ -1,0 +1,8 @@
+---
+# Variables communes à tous les nœuds
+# Utilisées dans plusieurs TPs
+
+app_name:    "Formation Ansible 2026"
+app_port:    80
+admin_email: "formateur@formation-ansible.fr"
+env:         "lab"

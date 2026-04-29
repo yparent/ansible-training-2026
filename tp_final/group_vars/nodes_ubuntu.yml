@@ -1,0 +1,11 @@
+---
+# group_vars/nodes_ubuntu.yml — Variables spécifiques aux nœuds Ubuntu
+
+web_package:     nginx
+web_service:     nginx
+web_user:        www-data
+php_packages:
+  - php-fpm
+  - php-mysql
+  - php-cli
+php_service:     "php{{ php_version }}-fpm"

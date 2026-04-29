@@ -1,0 +1,26 @@
+{# index.html.j2 — Template du rôle webserver #}
+{# Utilise les variables définies dans defaults/main.yml #}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <title>{{ webserver_app_name }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 3rem; background: #f0fdf4; }
+    h1   { color: #065f46; }
+    table { margin: auto; border-collapse: collapse; }
+    td   { padding: 10px 20px; border: 1px solid #d1fae5; }
+    td:first-child { font-weight: bold; background: #ecfdf5; }
+  </style>
+</head>
+<body>
+  <h1>⚡ {{ webserver_app_name }}</h1>
+  <table>
+    <tr><td>Serveur</td>   <td>{{ ansible_hostname }}</td></tr>
+    <tr><td>OS</td>        <td>{{ ansible_distribution }} {{ ansible_distribution_version }}</td></tr>
+    <tr><td>IP</td>        <td>{{ ansible_default_ipv4.address }}</td></tr>
+    <tr><td>Port</td>      <td>{{ webserver_http_port }}</td></tr>
+    <tr><td>Contact</td>   <td>{{ webserver_admin_email }}</td></tr>
+    <tr><td>Déployé le</td><td>{{ ansible_date_time.date }}</td></tr>
+  </table>
+</body>
+</html>

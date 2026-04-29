@@ -1,0 +1,11 @@
+---
+# requirements.yml — Collections Ansible nécessaires pour le TP Final
+# Installer avec : ansible-galaxy install -r requirements.yml
+
+collections:
+  - name: community.mysql
+    version: ">=3.0.0"
+  - name: ansible.posix
+    version: ">=1.5.0"
+  - name: community.general
+    version: ">=7.0.0"

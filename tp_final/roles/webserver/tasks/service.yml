@@ -1,0 +1,20 @@
+---
+# roles/webserver/tasks/service.yml
+
+- name: "Activer {{ web_service }}"
+  ansible.builtin.service:
+    name: "{{ web_service }}"
+    state: started
+    enabled: true
+
+- name: "Activer {{ php_service }}"
+  ansible.builtin.service:
+    name: "{{ php_service }}"
+    state: started
+    enabled: true
+
+- name: Vérifier que le serveur web répond
+  ansible.builtin.uri:
+    url: "http://localhost:{{ webserver_http_port }}"
+    status_code: 200
+  changed_when: false

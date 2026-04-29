@@ -1,0 +1,24 @@
+---
+# roles/webserver/tasks/install.yml
+# TP Final — Complétez les modules manquants
+
+# Le nom du package web vient de group_vars/nodes_ubuntu.yml et nodes_rocky.yml
+- name: "Installer {{ web_package }}"
+  ansible.builtin.package:
+    name: "{{ web_package }}"
+    state: present
+  # Pas de when: car web_package est déjà différent par groupe
+
+# Sur Ubuntu : mettre à jour le cache apt avant d'installer
+- name: Mettre à jour le cache apt (Ubuntu)
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  when: ansible_os_family == "Debian"
+
+# Installer PHP et le module MySQL
+- name: Installer PHP et ses extensions
+  ansible.builtin.package:
+    name: "{{ item }}"
+    state: present
+  loop: "{{ php_packages }}"

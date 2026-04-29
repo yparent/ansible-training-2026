@@ -1,0 +1,27 @@
+{# index.html.j2 — Template Jinja2 pour la page d'accueil du serveur web #}
+{# Complétez les blancs (___) avec les bons facts Ansible #}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <title>{{ app_name }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 3rem; background: #f0fdf4; }
+    h1   { color: #065f46; }
+    table { margin: auto; border-collapse: collapse; min-width: 400px; }
+    td   { padding: 10px 20px; border: 1px solid #d1fae5; }
+    td:first-child { font-weight: bold; background: #ecfdf5; text-align: right; }
+  </style>
+</head>
+<body>
+  <h1>⚡ {{ app_name }}</h1>
+  <table>
+    <tr><td>Serveur</td>   <td>{{ ansible_hostname }}</td></tr>
+    <tr><td>OS</td>        <td>{{ ___________ }} {{ ansible_distribution_version }}</td></tr>
+    <tr><td>IP</td>        <td>{{ ansible_default_ipv4.address }}</td></tr>
+    <tr><td>CPU</td>       <td>{{ ansible_processor_vcpus }} vCPU</td></tr>
+    <tr><td>RAM</td>       <td>{{ ansible_memtotal_mb }} MB</td></tr>
+    <tr><td>Déployé le</td><td>{{ ___________ }}</td></tr>
+    <tr><td>Contact</td>   <td>{{ admin_email }}</td></tr>
+  </table>
+</body>
+</html>

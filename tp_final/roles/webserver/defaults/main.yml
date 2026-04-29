@@ -1,0 +1,6 @@
+---
+# roles/webserver/defaults/main.yml
+# Variables par défaut du rôle webserver (TP Final)
+
+webserver_doc_root:    /var/www/html
+webserver_http_port:   80

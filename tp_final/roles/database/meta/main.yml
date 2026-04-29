@@ -1,0 +1,9 @@
+---
+galaxy_info:
+  role_name:    database
+  author:       formation-ansible
+  description:  "Installe et configure MariaDB avec base et utilisateur applicatifs"
+  license:      MIT
+  min_ansible_version: "2.17"
+
+dependencies: []

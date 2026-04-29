@@ -1,0 +1,65 @@
+{# rapport.html.j2 — Rapport HTML de l'infrastructure #}
+{# TP 6 — Partie B — Complétez les blancs (___________) #}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <title>Rapport Infrastructure — {{ ansible_date_time.date }}</title>
+  <style>
+    body  { font-family: Arial, sans-serif; margin: 2rem; background: #f8fafc; }
+    h1    { color: #1e3a5f; border-bottom: 3px solid #cc0000; padding-bottom: .5rem; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th    { background: #1d4ed8; color: white; padding: 10px 12px; text-align: left; }
+    td    { padding: 8px 12px; border: 1px solid #e2e8f0; }
+    .debian { background: #dbeafe; }
+    .redhat { background: #fee2e2; }
+    .footer { margin-top: 2rem; color: #64748b; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<h1>⚡ Rapport Infrastructure Ansible</h1>
+<p>Généré le <strong>{{ ___________ }}</strong> à {{ ansible_date_time.time }}</p>
+<p>Nœuds inventoriés : <strong>{{ groups["all_nodes"] | length }}</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Hostname</th>
+      <th>Distribution</th>
+      <th>Version</th>
+      <th>vCPU</th>
+      <th>RAM (MB)</th>
+      <th>IP principale</th>
+    </tr>
+  </thead>
+  <tbody>
+    {# Itérer sur tous les nœuds du groupe all_nodes #}
+    {% for host in groups["___________"] %}
+    <tr class="{{ 'debian' if hostvars[host].ansible_os_family == 'Debian' else 'redhat' }}">
+      <td><strong>{{ hostvars[host].ansible_hostname }}</strong></td>
+      <td>{{ hostvars[host].___________ }}</td>
+      <td>{{ hostvars[host].ansible_distribution_version }}</td>
+      <td>{{ hostvars[host].ansible_processor_vcpus }}</td>
+      <td>{{ hostvars[host].___________ }}</td>
+      <td>{{ hostvars[host].ansible_default_ipv4.address }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<p>
+  RAM totale de l'infrastructure :
+  <strong>
+    {{ groups["all_nodes"]
+       | map("extract", hostvars, "ansible_memtotal_mb")
+       | map("int")
+       | sum }} MB
+  </strong>
+</p>
+
+<div class="footer">
+  <p>Généré par Ansible {{ ansible_version.full }} sur {{ ansible_hostname }}</p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+---
+# site_tp5.yml — Utiliser des secrets Ansible Vault
+# TP 5 — Compléter après avoir créé vars/secrets.yml avec ansible-vault
+#
+# Étapes préalables :
+#   1. ansible-vault create vars/secrets.yml
+#   2. Saisir le contenu YAML dans l'éditeur
+#   3. echo "FormationAnsible2026" > ~/.vault_pass && chmod 600 ~/.vault_pass
+#   4. Ajouter vault_password_file = ~/.vault_pass dans ansible.cfg
+
+- name: "Configurer les utilisateurs avec secrets Vault"
+  hosts: all_nodes
+  become: true
+  vars_files:
+    - vars/___________    # Votre fichier chiffré Vault
+
+  tasks:
+
+    - name: Créer l'utilisateur administrateur
+      ansible.builtin.user:
+        name: admin
+        password: "{{ admin_password | password_hash('sha512') }}"
+        shell: /bin/bash
+        create_home: true
+
+    - name: Afficher la longueur de l'API key (sans exposer la valeur)
+      ansible.builtin.debug:
+        msg: "API key : {{ api_key | length }} caractères"
+
+    - name: Vérifier que l'utilisateur admin existe
+      ansible.builtin.command: id admin
+      changed_when: false
+      register: admin_check
+
+    - name: Afficher le résultat
+      ansible.builtin.debug:
+        var: admin_check.stdout

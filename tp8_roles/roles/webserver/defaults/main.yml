@@ -1,0 +1,9 @@
+---
+# roles/webserver/defaults/main.yml
+# Variables avec valeurs par défaut — modifiables par l'utilisateur du rôle
+# Priorité la plus basse : toutes peuvent être surchargées dans group_vars, host_vars ou le playbook
+
+webserver_http_port:    80
+webserver_doc_root:     /var/www/html
+webserver_app_name:     "Mon Application"
+webserver_admin_email:  "admin@example.com"

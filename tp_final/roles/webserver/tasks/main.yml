@@ -1,0 +1,11 @@
+---
+# roles/webserver/tasks/main.yml
+
+- name: "Installation du serveur web et PHP"
+  ansible.builtin.import_tasks: install.yml
+
+- name: "Configuration"
+  ansible.builtin.import_tasks: configure.yml
+
+- name: "Activation des services"
+  ansible.builtin.import_tasks: service.yml

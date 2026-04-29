@@ -1,0 +1,12 @@
+---
+# roles/webserver/tasks/main.yml
+# Point d'entrée du rôle — délègue aux fichiers spécialisés
+
+- name: "Phase installation"
+  ansible.builtin.import_tasks: install.yml
+
+- name: "Phase configuration"
+  ansible.builtin.import_tasks: configure.yml
+
+- name: "Phase service"
+  ansible.builtin.import_tasks: service.yml

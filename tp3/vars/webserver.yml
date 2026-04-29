@@ -1,0 +1,8 @@
+---
+# vars/webserver.yml
+# Variables du projet serveur web
+# Modifiez les valeurs librement
+
+app_name:    "Mon Application Ansible"
+http_port:   80
+admin_email: "admin@mondomaine.fr"

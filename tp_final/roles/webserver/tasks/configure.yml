@@ -1,0 +1,10 @@
+---
+# roles/webserver/tasks/configure.yml
+
+- name: Déployer la page PHP de test
+  ansible.builtin.template:
+    src: index.php.j2
+    dest: "{{ webserver_doc_root }}/index.php"
+    mode: "0644"
+    owner: "{{ web_user }}"
+  notify: Redémarrer le serveur web
